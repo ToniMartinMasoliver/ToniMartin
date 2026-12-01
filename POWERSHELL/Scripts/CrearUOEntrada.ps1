@@ -1,4 +1,4 @@
-#Enunciat: Modificar ultim scrsipt i que crei UO amb nom de dada entrada
+# Enunciat: Modificar ultim scrsipt i que crei UO amb nom de dada entrada
 
 Import-Module ActiveDirectory
 
