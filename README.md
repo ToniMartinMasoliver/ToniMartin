@@ -1,2 +1,0 @@
-# ASO
-Toni Martin Masoliver
