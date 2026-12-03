@@ -11,3 +11,6 @@ he comprovat que git estigui installat i que el repositori estigui conectat corr
 he entrat a la carpeta principal i he mirat el git status el resultat ha sigut on branch main i your branch is up to date with origin main 
 
 aixo vol dir que estic a la branca principal i que el repositori esta sincronitzat amb github 
+
+Pasos Vinents
+Ara treballare amb els scripts de PS comprovant que funcionin a la maquina virtual i mantentin els cambis sincronitzats amb github
