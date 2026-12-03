@@ -13,4 +13,4 @@ he entrat a la carpeta principal i he mirat el git status el resultat ha sigut o
 aixo vol dir que estic a la branca principal i que el repositori esta sincronitzat amb github 
 
 Pasos Vinents
-Ara treballare amb els scripts de PS comprovant que funcionin a la maquina virtual i mantentin els cambis sincronitzats amb github
+Ara treballare amb els scripts de PS comprovant que funcionin a la maquina virtual i mantentin els cambis sincronitzats amb github.
