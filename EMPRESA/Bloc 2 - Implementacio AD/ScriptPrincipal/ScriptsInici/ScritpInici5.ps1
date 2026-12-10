@@ -4,4 +4,8 @@ param(
     [string]$Nom,
 
     [string]$Ruta = "OU=MusicCloud,DC=musiccloud,DC=local"
-)
+
+# Crear la OU
+New-ADOrganizationalUnit -Name $Nom -Path $Ruta
+
+#com sexecuta?:  .\Script5.ps1 -Nom "Administracio" -Ruta "OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local"#
