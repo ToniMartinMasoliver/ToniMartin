@@ -1,11 +1,17 @@
-$domini = "DC=musiccloud,DC=local"
-if (-not (Get-ADOrganizationalUnit -Filter "Name -eq 'MusicCloud'")) {
-    New-ADOrganizationalUnit -Name "MusicCloud" -Path $domini
-}
-#script de creaio uo principal dins del domini mirant si existeix previament
-$principal = "OU=MusicCloud,$domini"
+#Modifiqueu el script anterior perquè el ordre dels arguments no sigui importantt
 
-#Definició de la ruta de la OU principal MusicCloud mitjançant una variable.
+param(
+    [string]$Nom,
+    [string]$Ruta
+)
+
+# Crear la OU
+New-ADOrganizationalUnit -Name $Nom -Path $Ruta
+
+
+
+
+
 
 
 
