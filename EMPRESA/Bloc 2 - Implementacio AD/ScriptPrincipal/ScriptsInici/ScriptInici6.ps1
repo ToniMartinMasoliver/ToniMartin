@@ -17,5 +17,4 @@ else {
     New-ADOrganizationalUnit -Name $Nom -Path $Ruta
     Write-Host "La OU s'ha creat correctament."
 }
-
-#Exemple execució: .\Script6.ps1 -Nom "Administracio" -Ruta "OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local"
+# .\Script6.ps1 -Nom "Administracio" -Ruta "OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local"
