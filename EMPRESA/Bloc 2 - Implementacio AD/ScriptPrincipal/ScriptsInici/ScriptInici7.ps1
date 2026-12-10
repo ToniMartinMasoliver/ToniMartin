@@ -7,3 +7,9 @@ param(
     [string]$ruta = "OU=MusicCloud,DC=musiccloud,DC=local"
 )
 #per el seguent dia enrrecordarme definex dades que l'usuari tindra que introduir
+
+foreach ($nom in $noms) {
+
+    try {
+        $ou = Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
+    }
