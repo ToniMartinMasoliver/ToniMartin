@@ -2,4 +2,7 @@
 
 $nomOU = "Administracio"
 $ubicacio = "OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local"
--Name $nomOU -Path $ubicacio
+New-ADOrganizationalUnit -Name $nomOU -Path $ubicacio
+ 
+
+ 
