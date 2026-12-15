@@ -13,3 +13,15 @@ foreach ($nom in $noms) {
     try {
         $ou = Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
     }
+
+     }
+    catch {
+        $ou = $null
+    }
+
+    if (-not $ou) {
+        New-ADOrganizationalUnit -Name $nom -Path $ruta
+    }
+
+
+#exe.\Script7.ps1 -noms "Usuaris", "Equips", "Grups" -ruta "OU=MusicCloud,DC=musiccloud,DC=local"
