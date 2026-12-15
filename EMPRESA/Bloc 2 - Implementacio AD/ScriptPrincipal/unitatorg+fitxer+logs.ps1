@@ -19,3 +19,10 @@ $DN = "OU=$nomOU,$rutaOU"
 if (Get-ADOrganizationalUnit -Identity $DN -ErrorAction SilentlyContinue) {
     Write-Host "La OU $nomOU ja existeix."
 }
+
+else {
+    # Crear la unitat organitzativa si no existeix
+    New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
+
+    Write-Host "La OU $nomOU s'ha creat correctament."
+}
