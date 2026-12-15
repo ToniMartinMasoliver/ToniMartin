@@ -4,3 +4,11 @@ $rutaLogs = ".\Logs\crear_ou_multiples_fitxer"
 
 # Llegir les dades del fitxer CSV
 $unitatsOrganitzatives = Import-Csv -Path $rutaCSV -Delimiter ","
+
+# Recorrer totes les unitats organitzatives del CSV
+foreach ($unitat in $unitatsOrganitzatives) {
+
+    # Obtenir el nom i la ruta de cada OU
+    $nomOU = $unitat.UO
+    $rutaOU = $unitat.RUTA
+}
