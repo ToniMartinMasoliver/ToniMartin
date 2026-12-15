@@ -12,3 +12,10 @@ foreach ($unitat in $unitatsOrganitzatives) {
     $nomOU = $unitat.UO
     $rutaOU = $unitat.RUTA
 }
+
+# Comprovar si la unitat organitzativa ja existeix
+$DN = "OU=$nomOU,$rutaOU"
+
+if (Get-ADOrganizationalUnit -Identity $DN -ErrorAction SilentlyContinue) {
+    Write-Host "La OU $nomOU ja existeix."
+}
