@@ -20,13 +20,13 @@ foreach ($unitat in $unitatsOrganitzatives) {
     # Comprovar si la unitat organitzativa ja existeix
     $DN = "OU=$nomOU,$rutaOU"
 
-    if (Get-ADOrganizationalUnit -Identity $DN -ErrorAction SilentlyContinue) {
-        Write-Host "La OU $nomOU ja existeix."
-    }
-    else {
-        # Crear la unitat organitzativa si no existeix
-        New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
-
-        Write-Host "La OU $nomOU s'ha creat correctament."
-    }
+   try {
+    Get-ADOrganizationalUnit -Identity $DN -ErrorAction Stop
+    Write-Host "La OU $nomOU ja existeix."
+}
+catch {
+    # Crear la unitat organitzativa si no existeix
+    New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
+    Write-Host "La OU $nomOU s'ha creat correctament."
+}
 }
