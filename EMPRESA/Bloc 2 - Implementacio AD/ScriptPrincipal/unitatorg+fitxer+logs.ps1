@@ -17,7 +17,7 @@ foreach ($unitat in $unitatsOrganitzatives) {
     $nomOU = $unitat.UO
     $rutaOU = $unitat.RUTA
 
-    # Comprovar si la unitat organitzativa ja existeix
+    # Comprovar si la unitat  organitzativaja existeix
     $DN = "OU=$nomOU,$rutaOU"
 
   try {
