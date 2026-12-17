@@ -120,3 +120,5 @@ function executar_script {
     processar_csv
     registrar_log "INFO" "Final de l'execució"
 }
+
+executar_script
