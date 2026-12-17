@@ -84,3 +84,15 @@ function comprovar_ou {
         }
     }
 }
+
+function crear_ou {
+    param($nom, $ruta)
+
+    try {
+        New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+        registrar_log "INFO" "OU $nom creada a $ruta"
+    }
+    catch {
+        registrar_log "ERR" "$_"
+    }
+}
