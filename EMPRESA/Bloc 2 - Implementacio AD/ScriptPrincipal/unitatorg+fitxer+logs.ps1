@@ -20,13 +20,17 @@ foreach ($unitat in $unitatsOrganitzatives) {
     # Comprovar si la unitat organitzativa ja existeix
     $DN = "OU=$nomOU,$rutaOU"
 
-   try {
+  try {
     Get-ADOrganizationalUnit -Identity $DN -ErrorAction Stop
     Write-Host "La OU $nomOU ja existeix."
 }
 catch {
-    # Crear la unitat organitzativa si no existeix
-    New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
-    Write-Host "La OU $nomOU s'ha creat correctament."
+    if ($_.FullyQualifiedErrorId -like "*ADIdentityNotFoundException*") {
+        New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU -ErrorAction Stop
+        Write-Host "La OU $nomOU s'ha creat correctament."
+    }
+    else {
+        Write-Host "Error en comprovar la OU $nomOU : $($_.Exception.Message)"
+    }
 }
 }
