@@ -43,3 +43,12 @@ function registrar_log {
         }
     }
 }
+
+function comprovar_fitxer {
+    if (-not (Test-Path $fitxer)) {
+        registrar_log "ERR" "No existeix el fitxer $fitxer"
+        return $false
+    }
+
+    return $true
+}
