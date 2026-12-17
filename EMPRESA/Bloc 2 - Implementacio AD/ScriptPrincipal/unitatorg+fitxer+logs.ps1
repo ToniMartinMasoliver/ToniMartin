@@ -109,3 +109,14 @@ function processar_csv {
         }
     }
 }
+
+function executar_script {
+    inicialitzar_logs
+
+    if (-not (comprovar_fitxer)) {
+        return
+    }
+
+    processar_csv
+    registrar_log "INFO" "Final de l'execució"
+}
