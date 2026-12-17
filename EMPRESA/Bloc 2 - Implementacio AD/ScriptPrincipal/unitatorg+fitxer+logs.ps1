@@ -96,3 +96,16 @@ function crear_ou {
         registrar_log "ERR" "$_"
     }
 }
+
+function processar_csv {
+    foreach ($fila in (Import-Csv $fitxer)) {
+        $nom = $fila.UO
+        $ruta = $fila.RUTA
+
+        $ruta = comprovar_ruta $ruta
+
+        if (-not (comprovar_ou $nom $ruta)) {
+            crear_ou $nom $ruta
+        }
+    }
+}
