@@ -63,3 +63,24 @@ function comprovar_ruta {
 
     return $ruta
 }
+
+function comprovar_ou {
+    param($nom, $ruta)
+
+    $identitat = "OU=$nom,$ruta"
+
+    try {
+        Get-ADOrganizationalUnit -Identity $identitat -ErrorAction Stop | Out-Null
+        registrar_log "WARN" "L'OU $nom ja existeix."
+        return $true
+    }
+    catch {
+        if ($_.Exception -is [Microsoft.ActiveDirectory.Management.ADIdentityNotFoundException]) {
+            return $false
+        }
+        else {
+            registrar_log "ERR" "Error comprovant l'OU $nom : $_"
+            return $true
+        }
+    }
+}
